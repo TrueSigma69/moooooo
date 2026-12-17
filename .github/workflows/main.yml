@@ -19,16 +19,15 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
-          # Update java-version if the repo's gradle.properties/README specifies a different JDK
+          # Bei Bedarf an die in gradle.properties/README verlangte Java-Version anpassen
           java-version: "21"
           distribution: "temurin"
-          cache: "gradle"
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
-        run: ./gradlew build
+        run: gradle build
 
       - name: Upload built mod JARs
         uses: actions/upload-artifact@v4
